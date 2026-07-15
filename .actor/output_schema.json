@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "ClinicalTrials.gov Scraper Output",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "dataset": {
+            "title": "Extracted Clinical Trials",
+            "type": "string",
+            "description": "Dataset containing scraped clinical trials from ClinicalTrials.gov",
+            "template": "default"
+        }
+    }
+}

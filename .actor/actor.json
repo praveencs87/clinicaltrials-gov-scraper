@@ -1,0 +1,48 @@
+{
+    "actorSpecification": 1,
+    "name": "clinicaltrials-gov-scraper",
+    "title": "ClinicalTrials.gov Scraper",
+    "description": "Scrape ClinicalTrials.gov for study protocols, recruitment statuses, sponsors, and phases. Built for pharma and biotech researchers.",
+    "version": "1.0",
+    "isPublic": true,
+    "seoTitle": "ClinicalTrials.gov Scraper: Extract Trial Data & Status",
+    "seoDescription": "Scrape ClinicalTrials.gov to extract NCT numbers, study phases, enrollment counts, sponsors, and clinical trial statuses. Perfect for pharma intelligence.",
+    "categories": ["HEALTH_AND_FITNESS", "DATA_EXTRACTION", "SCIENCE"],
+    "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 2048
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "../Dockerfile",
+    "minMemoryMbytes": 1024,
+    "maxMemoryMbytes": 4096,
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingEvents": [
+        {
+            "eventName": "apify-actor-start",
+            "pricePerEvent": 0.00005,
+            "description": "Charged once when Actor starts"
+        },
+        {
+            "eventName": "lead-extracted",
+            "pricePerEvent": 0.002,
+            "description": "Charged per clinical trial extracted"
+        }
+    ],
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "Extracted Clinical Trials",
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": ["nctId", "status", "phase", "sponsor", "url"]
+                    }
+                }
+            }
+        }
+    }
+}

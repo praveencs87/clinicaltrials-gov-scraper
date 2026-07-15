@@ -1,0 +1,33 @@
+{
+    "title": "ClinicalTrials.gov Scraper Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "List of ClinicalTrials.gov search URLs (e.g. https://clinicaltrials.gov/search?cond=Cancer).",
+            "editor": "requestListSources",
+            "default": [{"url": "https://clinicaltrials.gov/search?cond=Cancer"}],
+            "prefill": [{"url": "https://clinicaltrials.gov/search?cond=Cancer"}]
+        },
+        "maxItems": {
+            "title": "Max Items",
+            "type": "integer",
+            "description": "Maximum number of trials to extract",
+            "editor": "number",
+            "minimum": 1,
+            "default": 100,
+            "prefill": 100
+        },
+        "proxyConfiguration": {
+            "title": "Proxy Configuration",
+            "type": "object",
+            "description": "Proxy settings. Apify proxies recommended.",
+            "editor": "proxy",
+            "default": { "useApifyProxy": true },
+            "prefill": { "useApifyProxy": true }
+        }
+    },
+    "required": ["startUrls"]
+}
